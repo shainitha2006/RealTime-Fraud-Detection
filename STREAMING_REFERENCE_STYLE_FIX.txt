@@ -1,0 +1,11 @@
+REFERENCE-STYLE LIVE FEED FIX
+
+- repeated_amount_match and duplicate_credit_risk remain dedicated checkbox-style fields (☑/☐), not duplicated in the reasons column.
+- Live reasons are compact by default. Clicking the reason summary expands the exact underlying explanations.
+- The full reason wording is preserved, including the reference-video wording such as:
+  - Card used across N countries online in last 5 min
+  - Transaction originated from an unusual country
+  - New or unrecognized device
+  - Exact time since previous card transaction: X minutes
+- The Live Feed continues to use browser-side SSE, one transaction per event.
+- No changes were made to the scoring calculations.

@@ -1,0 +1,28 @@
+FRAUDWITHLIVE — AUGUST 20 SUBMISSION VERSION
+
+Target: Cognizant Use Case #17 — Real-Time Pseudo-Streaming Credit Card Fraud Detection
+
+Core implementation:
+- Historical ULB/Kaggle anonymized credit-card dataset
+- XGBoost supervised fraud model
+- Isolation Forest anomaly detection
+- Class-imbalance weighting and PR/F1 threshold tuning
+- Chronological holdout pseudo-stream
+- Python generator, one transaction at a time
+- Per-decision latency measurement with <50 ms target
+- Hybrid risk score and APPROVE / REVIEW / BLOCK decision
+- FastAPI REST + Server-Sent Events
+- Streamlit Live Feed, Analytics, Alerts, Investigation and What-If Simulator
+- Risk-entity aggregation using deterministic demonstration proxy identifiers
+
+Important transparency note:
+The source dataset is anonymized and does not contain real card/account IDs, cities,
+merchants, devices or geographic locations. Those UI fields are deterministic demo
+proxies; the financial ML features remain the historical dataset values.
+
+Before demo:
+1. Install requirements.txt in a fresh venv.
+2. Start FastAPI, then Streamlit.
+3. Confirm /health is OK and Live Feed becomes LIVE.
+4. Run: python scripts\benchmark_latency.py --samples 1000
+5. Put the measured Average/P95/Maximum/%<50ms values in the presentation.

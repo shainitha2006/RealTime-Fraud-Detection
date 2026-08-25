@@ -1,0 +1,12 @@
+August 20 Submission - Live Streaming Fixes
+
+1. Stream numbering
+- The Live Feed uses a dashboard-local arrival sequence.
+- It starts at Stream #1 for a fresh Streamlit process.
+- Backend historical stream_position values (100, 200, etc.) are not displayed as Stream #.
+- The sequence increments one-by-one as events arrive.
+
+2. Reasons
+- Every scored transaction now has at least one human-readable reason.
+- Existing concrete behavioral reasons are preserved.
+- If no individual rule fires, the scoring service supplies a model/risk-based fallback explanation.

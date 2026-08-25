@@ -1,0 +1,46 @@
+FRAUDWITHLIVE - START HERE
+
+1. Open PowerShell in this folder.
+2. Create virtual environment:
+   python -m venv venv
+3. Activate:
+   .\venv\Scripts\Activate.ps1
+4. Install:
+   python -m pip install -r requirements.txt
+5. Dataset check: `data\creditcard.csv` is included in the submission. If it is missing, download it with:
+   python scripts\download_dataset.py
+6. Terminal 1:
+   python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+7. Terminal 2:
+   streamlit run frontend\streamlit_app.py --server.port 8501
+8. Open http://localhost:8501
+
+FASTAPI URL in the sidebar:
+http://127.0.0.1:8000
+
+The first backend startup trains the model and may take time. Later starts use models/fraud_model.joblib.
+
+IMPORTANT: Keep the pinned ML versions in requirements.txt. The bundled model was created with scikit-learn 1.9.0 and XGBoost 3.4.1. If the ML versions differ, the app will retrain instead of loading an incompatible model.
+
+If you have an old sentinelpay.db from the previous project, do NOT copy it into this clean project. Let this project create its own database.
+
+
+AUGUST 20 SUBMISSION CHECK
+---------------------------
+Before the final demo, start the backend and frontend once from a clean database,
+confirm http://127.0.0.1:8000/health returns status=ok, then run:
+
+    python scripts\benchmark_latency.py --samples 1000
+
+The benchmark reports average, P50, P95, maximum and the percentage below 50 ms.
+Use the result in the presentation as the measured online decision-latency proof.
+
+Core Use Case #17 flow:
+Historical data -> trained fraud model -> chronological holdout -> Python generator
+-> one-by-one scoring -> <50 ms decision target -> risk decision -> FastAPI SSE
+-> Streamlit Live Feed / Analytics / Alerts / Investigation.
+
+The dashboard's Live Feed also shows the sampled <50 ms percentage and PASS/REVIEW
+status. The location, merchant, device and card identifiers shown in the live UI are
+deterministic demonstration proxies because the public anonymized dataset does not
+contain those fields; the ML feature values remain from the historical dataset.
